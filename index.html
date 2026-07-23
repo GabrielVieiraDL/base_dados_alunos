@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descubra St. Julian's | Curiosidades de Malta</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --primary: #0077b6;
+      --primary-dark: #023e8a;
+      --accent: #f77f00;
+      --bg-light: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-main: #2b2d42;
+      --text-muted: #6c757d;
+      --radius: 16px;
+      --transition: all 0.3s ease;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       2. HERO SECTION
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, rgba(0, 119, 182, 0.85), rgba(2, 62, 138, 0.92)),
+                  url('http://googleusercontent.com/image_collection/image_retrieval/8264049888774810899_0') center/cover no-repeat;
+      color: #fff;
+      padding: 110px 20px 90px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 650px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    /* ==========================================================================
+       3. CONTROLS (FILTER & SEARCH)
+       ========================================================================== */
+    .controls {
+      max-width: 1100px;
+      margin: -35px auto 40px;
+      padding: 24px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 22px;
+      border: 2px solid #e9ecef;
+      border-radius: 30px;
+      font-size: 1rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-filter {
+      background: #e9ecef;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-filter:hover,
+    .btn-filter.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       4. GRID & CARDS
+       ========================================================================== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card-img-container {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-img-container img {
+      transform: scale(1.08);
+    }
+
+    .card-content {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .tag {
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      background: rgba(0, 119, 182, 0.1);
+      color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       5. MODAL LIGHTBOX
+       ========================================================================== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 900px;
+      max-height: 85vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 2.5rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* ==========================================================================
+       6. FOOTER
+       ========================================================================== */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #001219;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .controls { margin-top: -20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1>St. Julian's, Malta</h1>
+    <p>Conheça as história, praias e tradições do destino mais vibrante da ilha.</p>
+  </header>
+
+  <main class="container">
+    <!-- CONTROLES (PESQUISA E FILTROS) -->
+    <section class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Pesquisar curiosidade ou local...">
+      </div>
+      <div class="filter-buttons">
+        <button class="btn-filter active" data-category="all">Todas</button>
+        <button class="btn-filter" data-category="historia">História</button>
+        <button class="btn-filter" data-category="curiosidade">Curiosidades</button>
+        <button class="btn-filter" data-category="turismo">Turismo & Noite</button>
+      </div>
+    </section>
+
+    <!-- GRID DE CURIOSIDADES COM FOTOS -->
+    <section class="grid" id="curiositiesGrid">
+      <!-- Cards injetados via JS -->
+    </section>
+  </main>
+
+  <!-- MODAL / LIGHTBOX PARA EXPANDIR FOTOS -->
+  <div class="modal" id="imageModal">
+    <span class="modal-close" id="modalClose">&times;</span>
+    <img class="modal-content" id="modalImage" src="" alt="Imagem ampliada">
+  </div>
+
+  <footer>
+    <p>Desenvolvido em SPA Vanilla (HTML + CSS + JS). Viva Malta! 🇲🇹</p>
+  </footer>
+
+  <!-- ==========================================================================
+     7. JAVASCRIPT
+     ========================================================================== -->
+  <script>
+    const curiositiesData = [
+      {
+        id: 1,
+        category: "curiosidade",
+        title: "Os Barcos Tradicionais (Luzzu)",
+        description: "Em Spinola Bay, você verá os barcos coloridos com o 'Olho de Hórus' pintado na proa. É uma antiga tradição para proteger os marinheiros contra maus-olhados e perigos no mar.",
+        image: "http://googleusercontent.com/image_collection/image_retrieval/8264049888774810899_0"
+      },
+      {
+        id: 2,
+        category: "curiosidade",
+        title: "Monumento 'LOVE' Invertido",
+        description: "A famosa escultura em Spinola Bay traz a palavra LOVE de ponta-cabeça. O arquiteto desenhou dessa forma para que a palavra ficasse perfeita quando refletida na água da baía.",
+        image: "http://googleusercontent.com/image_collection/image_retrieval/8264049888774810899_1"
+      },
+      {
+        id: 3,
+        category: "turismo",
+        title: "Paceville: O Distrito da Noite",
+        description: "É o coração da vida noturna de Malta. O local concentra dezenas de bares e baladas lado a lado, com a curiosidade de que a maioria dos clubes não cobra taxa de entrada.",
+        image: "http://googleusercontent.com/image_collection/image_retrieval/8264049888774810899_2"
+      },
+      {
+        id: 4,
+        category: "historia",
+        title: "Palácio Spinola",
+        description: "Construído em 1688 pelo Cavaleiro Fra Paolo Rafel Spinola, este belo palácio barroco influenciou o desenvolvimento urbano do bairro e batizou a baía mais famosa da região.",
+        image: "http://googleusercontent.com/image_collection/image_retrieval/8264049888774810899_3"
+      }
+    ];
+
+    // Elementos do DOM
+    const gridContainer = document.getElementById('curiositiesGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.btn-filter');
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalClose = document.getElementById('modalClose');
+
+    let activeCategory = 'all';
+
+    // Renderiza Cards
+    function renderCards(items) {
+      gridContainer.innerHTML = '';
+
+      if (items.length === 0) {
+        gridContainer.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">Nenhuma curiosidade encontrada com esses termos.</p>`;
+        return;
+      }
+
+      items.forEach(item => {
+        const cardHtml = `
+          <article class="card">
+            <div class="card-img-container" onclick="openModal('${item.image}')">
+              <img src="${item.image}" alt="${item.title}" loading="lazy">
+            </div>
+            <div class="card-content">
+              <span class="tag">${item.category}</span>
+              <h3>${item.title}</h3>
+              <p>${item.description}</p>
+            </div>
+          </article>
+        `;
+        gridContainer.insertAdjacentHTML('beforeend', cardHtml);
+      });
+    }
+
+    // Filtros
+    function filterData() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+
+      const filtered = curiositiesData.filter(item => {
+        const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+        const matchesSearch = item.title.toLowerCase().includes(searchTerm) || 
+                              item.description.toLowerCase().includes(searchTerm);
+        return matchesCategory && matchesSearch;
+      });
+
+      renderCards(filtered);
+    }
+
+    // Modal / Lightbox JS
+    function openModal(imgSrc) {
+      modalImage.src = imgSrc;
+      modal.classList.add('active');
+    }
+
+    modalClose.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+
+    // Eventos dos botões de filtro e busca
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        activeCategory = e.target.dataset.category;
+        filterData();
+      });
+    });
+
+    searchInput.addEventListener('input', filterData);
+
+    // Render inicial
+    renderCards(curiositiesData);
+  </script>
+</body>
+</html>
